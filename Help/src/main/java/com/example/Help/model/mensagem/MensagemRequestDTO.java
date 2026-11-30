@@ -3,7 +3,6 @@ package com.example.Help.model.mensagem;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import com.example.Help.model.social.TipoParticipante;
-
 import java.util.UUID;
 
 public record MensagemRequestDTO(

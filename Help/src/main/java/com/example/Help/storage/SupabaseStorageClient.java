@@ -9,7 +9,6 @@ import java.time.Duration;
 import java.util.Set;
 import java.util.UUID;
 
-/** Cliente interno: a chave privilegiada nunca deve ser enviada ao navegador. */
 public final class SupabaseStorageClient {
     private static final Set<String> TIPOS = Set.of("image/jpeg", "image/png", "image/webp", "application/pdf");
     private static final int LIMITE = 8 * 1024 * 1024;

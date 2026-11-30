@@ -2,7 +2,6 @@ package com.example.Help.model.perfil;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
-
 import java.util.List;
 
 public record PerfilRequestDTO(

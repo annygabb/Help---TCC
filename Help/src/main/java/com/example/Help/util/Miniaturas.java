@@ -17,7 +17,6 @@ import java.util.HexFormat;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
-/** Miniaturas para listagens: preserva o original no perfil para edição. */
 public final class Miniaturas {
     private static final Map<String, String> CACHE = Collections.synchronizedMap(new LinkedHashMap<>(64, .75f, true) {
         @Override protected boolean removeEldestEntry(Map.Entry<String, String> item) { return size() > 64; }

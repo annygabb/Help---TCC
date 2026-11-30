@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-/** Dados profissionais públicos, sem credenciais, CPF, e-mail ou detalhes de sessão. */
 public record TalentoResumoDTO(UUID id, String nome, String cargo, String formacao,
                               String localizacao, List<String> skills, String fotoUrl) {
     public static TalentoResumoDTO de(Usuario usuario) {

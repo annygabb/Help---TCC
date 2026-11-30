@@ -64,7 +64,6 @@ public class UsuarioService {
         throw new RuntimeException("Senha incorreta!");
     }
 
-    /** A resposta externa é idêntica para contas existentes e inexistentes. */
     @Transactional
     public void gerarTokenRecuperacao(String email) {
         if (!emailService.configurado())

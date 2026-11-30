@@ -7,7 +7,6 @@ import com.example.Help.model.social.TipoParticipante;
 import com.example.Help.model.usuario.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.time.LocalDateTime;
 import java.util.UUID;
 

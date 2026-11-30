@@ -5,7 +5,6 @@ import com.example.Help.model.social.ParticipanteSocial;
 import com.example.Help.model.social.TipoParticipante;
 import com.example.Help.model.usuario.Usuario;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.UUID;
 

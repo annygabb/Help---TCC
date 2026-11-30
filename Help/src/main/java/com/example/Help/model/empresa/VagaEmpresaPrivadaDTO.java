@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-/** Resposta disponível apenas para a empresa dona da vaga. */
 public record VagaEmpresaPrivadaDTO(UUID id, String cargo, LocalDate dataPublicacao,
         Integer experienciaMinima, Double salarioBase, String tipoExperiencia, String modelo,
         String tipo, String status, String senioridade, String localizacao, String salario,

@@ -6,7 +6,6 @@ import com.example.Help.model.social.TipoParticipante;
 import com.example.Help.model.usuario.Usuario;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.UUID;
 
@@ -74,7 +73,6 @@ public class NotificacaoService {
         repository.saveAll(notificacoes);
     }
 
-    // Compatibilidade com serviços antigos até a migração integral dos chamadores.
     public void criarNotificacao(Usuario destinatario, TipoNotificacao tipo, String titulo,
                                  String mensagem, UUID origemId, String origemNome) {
         repository.save(new Notificacao(destinatario, tipo, titulo, mensagem, origemId, origemNome));

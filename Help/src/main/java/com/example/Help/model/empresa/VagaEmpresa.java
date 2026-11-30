@@ -45,7 +45,6 @@ public class VagaEmpresa {
     @Column(columnDefinition = "TEXT")
     private String descricao;
 
-    // nullable durante a migração: vagas antigas continuam legíveis, mas novas vagas sempre recebem dona.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "empresa_id")
     @JsonIgnore
@@ -60,7 +59,7 @@ public class VagaEmpresa {
     @CollectionTable(name = "vaga_inscritos", joinColumns = @JoinColumn(name = "vaga_id"))
     @Column(name = "inscrito_id")
     @JsonIgnore
-    private List<UUID> inscritosIds; // IDs dos talentos inscritos
+    private List<UUID> inscritosIds; //IDs dos talentos inscritos
 
     @JsonProperty("totalInscritos")
     public int getTotalInscritos() { return inscritosIds == null ? 0 : inscritosIds.size(); }

@@ -10,7 +10,6 @@ import com.example.Help.model.usuario.Usuario;
 import com.example.Help.model.usuario.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -34,7 +33,6 @@ public class PerfilService {
         return toResponse(perfil);
     }
 
-    /** Dados profissionais visíveis, sem e-mail, CPF, certificados ou currículo privado. */
     @Transactional
     public PerfilPublico obterPublico(UUID usuarioId) {
         Usuario usuario = buscarUsuario(usuarioId);

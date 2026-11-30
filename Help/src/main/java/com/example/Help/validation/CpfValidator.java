@@ -13,18 +13,15 @@ public class CpfValidator implements ConstraintValidator<CpfValido, String> {
 
         String numeros = cpf.replaceAll("\\D", "");
 
-        // CPF deve ter exatamente 11 dígitos numéricos
-        if (numeros.length() != 11) {
+        if (numeros.length() != 11) {  // CPF deve ter exatamente 11 dígitos numéricos
             return false;
         }
 
-        // Rejeita sequências com todos os dígitos iguais (ex: 00000000000, 11111111111)
-        if (numeros.matches("(\\d)\\1{10}")) {
+        if (numeros.matches("(\\d)\\1{10}")) {// Rejeita sequências com todos os dígitos iguais (ex: 00000000000, 11111111111)
             return false;
         }
 
-        // Cálculo do primeiro dígito verificador
-        int soma1 = 0;
+        int soma1 = 0; // Cálculo do primeiro dígito verificador
         for (int i = 0; i < 9; i++) {
             soma1 += (numeros.charAt(i) - '0') * (10 - i);
         }
@@ -35,8 +32,7 @@ public class CpfValidator implements ConstraintValidator<CpfValido, String> {
             return false;
         }
 
-        // Cálculo do segundo dígito verificador
-        int soma2 = 0;
+        int soma2 = 0; // Cálculo do segundo dígito verificador
         for (int i = 0; i < 10; i++) {
             soma2 += (numeros.charAt(i) - '0') * (11 - i);
         }

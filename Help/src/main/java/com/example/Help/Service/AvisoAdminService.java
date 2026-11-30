@@ -8,7 +8,6 @@ import com.example.Help.model.social.ParticipanteSocial;
 import com.example.Help.model.usuario.UsuarioRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.ArrayList;
 import java.util.List;
 

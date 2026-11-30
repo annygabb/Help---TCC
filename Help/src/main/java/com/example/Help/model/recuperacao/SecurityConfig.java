@@ -73,8 +73,7 @@ public class SecurityConfig {
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/error").permitAll()
 
-                        // Vagas públicas para visualização
-                        .requestMatchers(HttpMethod.GET, "/api/vagas").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/vagas").permitAll()//Vagas públicas para visualização
                         .requestMatchers(HttpMethod.GET, "/vagas").permitAll()
                         .requestMatchers(HttpMethod.GET, "/vagas/**").permitAll()
 
@@ -85,8 +84,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/auth/me").authenticated()
                         .requestMatchers(HttpMethod.GET, "/empresas/me", "/api/empresas/me").hasRole("EMPRESA")
 
-                        // Criação e exclusão de vagas restritas a empresas autenticadas
-                        .requestMatchers(HttpMethod.POST, "/api/vagas").hasAnyRole("EMPRESA", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/vagas").hasAnyRole("EMPRESA", "ADMIN") // Criação e exclusão de vagas restritas a empresas autenticadas
                         .requestMatchers(HttpMethod.POST, "/api/vagas/*/candidaturas").hasRole("USER")
                         .requestMatchers(HttpMethod.GET, "/api/vagas/minhas").hasRole("EMPRESA")
                         .requestMatchers(HttpMethod.DELETE, "/api/vagas/**").hasAnyRole("EMPRESA", "ADMIN")
@@ -94,8 +92,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/vagas/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/vagas/**").hasRole("ADMIN")
 
-                        // Banco de talentos restrito a empresas autenticadas
-                        .requestMatchers("/api/vagas/talentos/**").hasAnyRole("EMPRESA", "ADMIN")
+                        .requestMatchers("/api/vagas/talentos/**").hasAnyRole("EMPRESA", "ADMIN")// Banco de talentos restrito a empresas autenticadas
                         .requestMatchers("/api/vagas/talentos").hasAnyRole("EMPRESA", "ADMIN")
 
                         .requestMatchers(HttpMethod.PUT, "/api/usuarios/**").authenticated()//rotas autenticada

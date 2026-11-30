@@ -3,7 +3,6 @@ package com.example.Help.model.admin;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
-
 public final class AdminDtos {
     private AdminDtos() {}
 

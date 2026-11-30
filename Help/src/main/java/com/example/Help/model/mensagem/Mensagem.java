@@ -6,7 +6,6 @@ import com.example.Help.model.social.ParticipanteSocial;
 import com.example.Help.model.usuario.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -65,12 +64,10 @@ public class Mensagem {
         return destinatarioUsuario != null ? destinatarioUsuario : destinatarioEmpresa;
     }
 
-    /** Compatibilidade temporaria com os fluxos antigos exclusivamente entre usuarios. */
     public Usuario getRemetente() {
         return remetenteUsuario;
     }
 
-    /** Compatibilidade temporaria com os fluxos antigos exclusivamente entre usuarios. */
     public Usuario getDestinatario() {
         return destinatarioUsuario;
     }

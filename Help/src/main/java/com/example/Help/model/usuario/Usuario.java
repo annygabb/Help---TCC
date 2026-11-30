@@ -11,7 +11,6 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import com.example.Help.model.social.ParticipanteSocial;
 import com.example.Help.model.social.TipoParticipante;
-
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
