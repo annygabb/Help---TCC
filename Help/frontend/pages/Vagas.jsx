@@ -14,6 +14,7 @@ import logoImg from '../assets/logo.png';
 import { avatarPadrao } from '../utils/avatar';
 import useCurrentProfile from './useCurrentProfile';
 import { vagaService } from './VagaServiceEmpresa';
+import { acompanharVagas } from '../services/atualizacaoVagas';
 
 const Vagas = () => {
   const navigate = useNavigate();
@@ -35,6 +36,9 @@ const Vagas = () => {
   const regimeMenuRef = useRef(null);
 
   const [listaVagas, setListaVagas] = useState([]);
+  const [carregandoVagas, setCarregandoVagas] = useState(true);
+  const [erroAtualizacao, setErroAtualizacao] = useState(false);
+  const [avisoVaga, setAvisoVaga] = useState('');
 
   const confirmarCandidatura = async () => {
     if (!vagaSelecionada || enviandoCandidatura) return;
@@ -51,18 +55,35 @@ const Vagas = () => {
     }
   };
 
+  useEffect(() => acompanharVagas({
+    buscar: async () => (await vagaService.listarTodas()).data,
+    aoAtualizar: (vagas) => {
+      setListaVagas(vagas.filter((vaga) => (vaga.status || 'ativa') === 'ativa').map((vaga) => ({
+        ...vaga,
+        empresa: vaga.empresaNome || 'Empresa contratante',
+        local: vaga.localizacao || 'Brasil',
+        modalidade: vaga.modelo || 'Não informado',
+        valor: vaga.salario || 'A combinar',
+        cursosNec: vaga.skillsExigidas || [],
+        cursosDes: [],
+        descricaoCompleta: vaga.descricao || 'Consulte os detalhes desta oportunidade.'
+      })));
+      setErroAtualizacao(false);
+      setCarregandoVagas(false);
+    },
+    aoFalhar: () => {
+      setErroAtualizacao(true);
+      setCarregandoVagas(false);
+    }
+  }), []);
+
   useEffect(() => {
-    vagaService.listarTodas().then(({ data }) => setListaVagas((data || []).filter((vaga) => (vaga.status || 'ativa') === 'ativa').map((vaga) => ({
-      ...vaga,
-      empresa: vaga.empresaNome || 'Empresa contratante',
-      local: vaga.localizacao || 'Brasil',
-      modalidade: vaga.modelo || 'Não informado',
-      valor: vaga.salario || 'A combinar',
-      cursosNec: vaga.skillsExigidas || [],
-      cursosDes: [],
-      descricaoCompleta: vaga.descricao || 'Consulte os detalhes desta oportunidade.'
-    })))).catch((erro) => console.error('Erro ao carregar vagas:', erro));
-  }, []);
+    if (vagaSelecionada && !listaVagas.some((vaga) => vaga.id === vagaSelecionada.id)) {
+      setVagaSelecionada(null);
+      setEtapaCandidatura('detalhes');
+      setAvisoVaga('Esta vaga não está mais disponível.');
+    }
+  }, [listaVagas, vagaSelecionada]);
 
   const vagasFiltradas = listaVagas.filter(vaga => {
     const matchTexto = vaga.cargo.toLowerCase().includes(termoBusca.toLowerCase()) ||
@@ -352,10 +373,13 @@ const Vagas = () => {
 
           <h2 style={{ fontSize: '18px', color: 'white', marginBottom: '20px' }}>Vagas Sugeridas ({vagasFiltradas.length})</h2>
 
-          {vagasFiltradas.length === 0 && <p className="feed-state">Nenhuma vaga disponível para os filtros selecionados.</p>}
+          {avisoVaga && <p className="feed-state" role="status">{avisoVaga}</p>}
+          {erroAtualizacao && <p className="feed-state" role="status">Não foi possível atualizar as vagas. Tentaremos novamente automaticamente.</p>}
+          {carregandoVagas && <p className="feed-state" role="status">Carregando vagas...</p>}
+          {!carregandoVagas && !erroAtualizacao && vagasFiltradas.length === 0 && <p className="feed-state">Nenhuma vaga disponível para os filtros selecionados.</p>}
 
           {vagasFiltradas.map(vaga => (
-            <div className="post" key={vaga.id} onClick={() => { setMensagemCandidatura(''); setErroCandidatura(''); setVagaSelecionada(vaga); }} style={{ cursor: 'pointer', marginBottom: '16px', padding: '24px' }}>
+            <div className="post" key={vaga.id} onClick={() => { setAvisoVaga(''); setMensagemCandidatura(''); setErroCandidatura(''); setVagaSelecionada(vaga); }} style={{ cursor: 'pointer', marginBottom: '16px', padding: '24px' }}>
               <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
                 <div style={{ background: '#1a1a21', border: '1px solid #333', width: '60px', height: '60px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Building size={30} color="#a755f7"/>
